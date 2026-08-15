@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import  DeploymentCard  from "./DeploymentCard";
+import DeploymentCard, { type Deployment } from "./DeploymentCard";
 
-const deployment = {
+const deployment: Deployment = {
   id: "DEP-1001",
   application: "Customer Portal",
   version: "v4.2.1",
@@ -62,7 +62,7 @@ describe("DeploymentCard", () => {
     render(<DeploymentCard deployment={deployment} />);
 
     expect(
-      screen.getByText(/2026/i)
+      screen.getByText(/20\/7\/2026|7\/20\/2026/i)
     ).toBeInTheDocument();
   });
 
